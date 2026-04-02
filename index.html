@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevHub </title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<!-- <script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "UF0Yv4CsqCkvZTvUE",
+      });
+   })();
+</script> -->
+</head>
+<body>
+
+<!-- Background Effects -->
+<div class="bg-grid"></div>
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="particles" id="particles"></div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Navbar -->
+<div id="navbar-container"></div>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="badge badge-accent">⚡ NEW ARRIVALS 2026</span>
+      </div>
+      <h1 class="hero-title">
+        Smarter Tech<br />
+        <span class="hero-gradient">Better Life.</span><br />
+         <!-- Is Here -->
+      </h1>
+      <p class="hero-sub">Discover cutting-edge laptops, phones, audio gear, gaming hardware, and accessories. Premium quality, unbeatable prices.</p>
+      <div class="hero-actions">
+        <a href="pages/store.html" class="btn btn-primary">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-7.8-4l-1.4-8h14.4"/><path d="M3 4h1.5l1.5 8.5"/></svg>
+          Shop Now
+        </a>
+        <a href="pages/about.html" class="btn btn-outline">Learn More →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-num">500+</span><span class="hero-stat-label">Products</span></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><span class="hero-stat-num">50K+</span><span class="hero-stat-label">Customers</span></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><span class="hero-stat-num">4.9★</span><span class="hero-stat-label">Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-device">
+        <div class="device-glow"></div>
+        <div class="device-screen">
+          <div class="device-inner" id="heroDevice">💻</div>
+        </div>
+        <!-- Lightning bolts -->
+        <div class="bolt bolt-1">⚡</div>
+        <div class="bolt bolt-2">⚡</div>
+        <div class="bolt bolt-3">⚡</div>
+        <!-- Orbit rings -->
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="orbit orbit-3"></div>
+        <!-- Floating tags -->
+        <div class="float-tag tag-1"><span>RTX 4090</span></div>
+        <div class="float-tag tag-2"><span>M4 Chip</span></div>
+        <div class="float-tag tag-3"><span>4K OLED</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Browse by Category</p>
+      <h2 class="section-title">Shop by Genre</h2>
+    </div>
+    <div class="categories-grid" id="categoriesGrid"></div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Hand-Picked For You</p>
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-sub">Explore our top picks, from powerful laptops to immersive gaming setups.</p>
+    </div>
+    <div class="products-grid" id="featuredGrid"></div>
+    <div class="text-center mt-4" style="margin-top: 2.5rem;">
+      <a href="pages/store.html" class="btn btn-outline">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY DEVHUB -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Why Choose Us</p>
+      <h2 class="section-title">The DevHub Difference</h2>
+    </div>
+    <div class="features-grid" id="featuresGrid"></div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-glow"></div>
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Level Up?</h2>
+        <p class="cta-sub">Join 50,000+ tech enthusiasts who trust DevHub for their gear.</p>
+        <div class="hero-actions">
+          <a href="pages/signup.html" class="btn btn-primary">Create Free Account</a>
+          <a href="pages/store.html" class="btn btn-outline">Browse Store</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div id="footer-container"></div>
+
+<style>
+/* Home page specific */
+.hero-section {
+  min-height: 90vh;
+  display: flex; align-items: center;
+  padding: 4rem 0;
+}
+.hero-section .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  max-width: 1280px; margin: 0 auto; padding: 0 2rem;
+}
+.hero-eyebrow { margin-bottom: 1.5rem; }
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+.hero-gradient {
+  background: linear-gradient(135deg, var(--accent), var(--accent2), #ec4899);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(124,58,237,0.5));
+}
+.hero-sub { color: var(--muted); font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem; max-width: 500px; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.hero-stats { display: flex; align-items: center; gap: 1.5rem; }
+.hero-stat { display: flex; flex-direction: column; }
+.hero-stat-num { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--text); }
+.hero-stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.hero-stat-divider { width: 1px; height: 40px; background: var(--border); }
+
+/* Hero visual */
+.hero-visual { display: flex; align-items: center; justify-content: center; position: relative; height: 500px; }
+.hero-device {
+  position: relative; width: 280px; height: 280px;
+  display: flex; align-items: center; justify-content: center;
+}
+.device-glow {
+  position: absolute; inset: -40px;
+  background: radial-gradient(circle, rgba(124,58,237,0.3) 0%, transparent 70%);
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.device-screen {
+  width: 200px; height: 200px;
+  background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(6,182,212,0.15));
+  border: 2px solid rgba(124,58,237,0.4);
+  border-radius: 30px;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 60px rgba(124,58,237,0.3), inset 0 0 40px rgba(124,58,237,0.05);
+  position: relative; z-index: 2;
+}
+.device-inner { font-size: 80px; animation: deviceFloat 3s ease-in-out infinite; }
+@keyframes deviceFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+/* Lightning bolts */
+.bolt {
+  position: absolute; font-size: 1.5rem;
+  animation: boltFlash 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(124,58,237,0.8));
+}
+.bolt-1 { top: 30px; right: 20px; animation-delay: 0s; }
+.bolt-2 { bottom: 40px; left: 10px; animation-delay: 0.7s; font-size: 1rem; }
+.bolt-3 { top: 60%; right: -20px; animation-delay: 1.4s; }
+@keyframes boltFlash {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+/* Orbit rings */
+.orbit {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(124,58,237,0.2);
+  animation: orbitSpin linear infinite;
+}
+.orbit-1 { width: 260px; height: 260px; animation-duration: 12s; border-style: dashed; }
+.orbit-2 { width: 340px; height: 340px; animation-duration: 20s; animation-direction: reverse; border-color: rgba(6,182,212,0.15); }
+.orbit-3 { width: 420px; height: 420px; animation-duration: 30s; border-color: rgba(236,72,153,0.1); border-style: dashed; }
+@keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Floating tags */
+.float-tag {
+  position: absolute; z-index: 3;
+  background: rgba(17,17,24,0.9);
+  border: 1px solid var(--accent);
+  border-radius: 8px; padding: 6px 12px;
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--accent); font-family: var(--font-mono);
+  box-shadow: 0 0 15px var(--accent-glow);
+  animation: tagFloat ease-in-out infinite;
+}
+.tag-1 { top: 40px; left: -20px; animation-duration: 4s; animation-delay: 0s; }
+.tag-2 { top: 10px; right: -10px; animation-duration: 5s; animation-delay: 1s; color: var(--accent2); border-color: var(--accent2); }
+.tag-3 { bottom: 60px; right: 0px; animation-duration: 3.5s; animation-delay: 0.5s; color: #ec4899; border-color: #ec4899; }
+@keyframes tagFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Categories */
+.categories-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+.category-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem 1rem;
+  text-align: center; cursor: pointer;
+  transition: all var(--transition); text-decoration: none;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: var(--text);
+}
+.category-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-3px);
+}
+.category-icon { font-size: 2.5rem; }
+.category-name { font-size: 0.88rem; font-weight: 600; }
+.category-count { font-size: 0.75rem; color: var(--muted); }
+
+/* Features */
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.feature-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 2rem;
+  text-align: center; transition: all var(--transition);
+}
+.feature-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.feature-icon {
+  width: 64px; height: 64px; margin: 0 auto 1rem;
+  background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(6,182,212,0.15));
+  border: 1px solid rgba(124,58,237,0.3);
+  border-radius: 16px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+}
+.feature-title { font-weight: 700; margin-bottom: 8px; }
+.feature-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+/* CTA */
+.cta-section { padding: 4rem 0; }
+.cta-card {
+  background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(6,182,212,0.1));
+  border: 1px solid rgba(124,58,237,0.3);
+  border-radius: var(--radius-lg);
+  padding: 4rem; text-align: center; position: relative; overflow: hidden;
+}
+.cta-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(124,58,237,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 800; margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--text), var(--muted));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.cta-sub { color: var(--muted); margin-bottom: 2rem; font-size: 1rem; }
+
+@media (max-width: 768px) {
+  .hero-section .container { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-visual { height: 300px; }
+  .orbit-2, .orbit-3 { display: none; }
+}
+</style>
+
+<script type="module" src="src/pages/home/home.js"></script>
+</body>
+</html>

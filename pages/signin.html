@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — DevHub</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+<div class="particles" id="particles"></div>
+<div id="toast-container"></div>
+<div id="navbar-container"></div>
+
+<main class="auth-page">
+  <div class="auth-layout">
+    <!-- Left Panel -->
+    <div class="auth-panel">
+      <div class="auth-brand">
+        <div class="nav-logo" style="width:52px;height:52px;font-size:24px;">⚡</div>
+        <span class="nav-title">DEVHUB</span>
+      </div>
+      <h2 class="auth-panel-title">Welcome Back!</h2>
+      <p class="auth-panel-sub">Sign in to access your orders, wishlist, and exclusive member deals.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><span>🛒</span> Track your orders in real-time</div>
+        <div class="auth-feature"><span>💖</span> Save items to your wishlist</div>
+        <div class="auth-feature"><span>⚡</span> Faster checkout experience</div>
+        <div class="auth-feature"><span>🎁</span> Exclusive member-only deals</div>
+      </div>
+    </div>
+
+    <!-- Right Form -->
+    <div class="auth-form-container">
+      <div class="auth-form-card">
+        <h1 class="auth-form-title">Sign In</h1>
+        <p class="auth-form-sub">Don't have an account? <a href="signup.html" class="auth-link">Create one →</a></p>
+
+        <div class="auth-form">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="siEmail" class="form-control" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="pw-wrapper">
+              <input type="password" id="siPassword" class="form-control" placeholder="Enter your password" />
+              <button class="pw-toggle" id="togglePw" type="button">👁️</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.85rem;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--muted);">
+              <input type="checkbox" id="rememberMe" style="accent-color:var(--accent);" />
+              Remember me
+            </label>
+            <a href="#" class="auth-link">Forgot password?</a>
+          </div>
+          <button class="btn btn-primary w-full" id="signInBtn" style="justify-content:center;margin-top:0.5rem;">
+            Sign In
+          </button>
+          <div class="auth-divider"><span>or continue with</span></div>
+          <div class="social-auth">
+            <button class="social-auth-btn">🌐 Google</button>
+            <button class="social-auth-btn">🍎 Apple</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer-container"></div>
+
+<style>
+.auth-page { min-height: calc(100vh - 70px); display: flex; align-items: center; }
+.auth-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 70px); width: 100%;
+}
+.auth-panel {
+  background: linear-gradient(135deg, rgba(124,58,237,0.08) 0%, rgba(6,182,212,0.06) 100%);
+  border-right: 1px solid var(--border);
+  padding: 4rem; display: flex; flex-direction: column; justify-content: center;
+}
+.auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 3rem; }
+.auth-panel-title { font-family: var(--font-display); font-size: 2rem; font-weight: 800; margin-bottom: 1rem; color: var(--text); }
+.auth-panel-sub { color: var(--muted); line-height: 1.6; margin-bottom: 2rem; max-width: 360px; }
+.auth-features { display: flex; flex-direction: column; gap: 14px; }
+.auth-feature {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--muted); font-size: 0.92rem;
+}
+.auth-feature span { font-size: 1.2rem; }
+.auth-form-container { display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.auth-form-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 2.5rem;
+  width: 100%; max-width: 420px;
+  box-shadow: var(--shadow);
+}
+.auth-form-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+.auth-form-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 2rem; }
+.auth-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.auth-link:hover { text-decoration: underline; }
+.auth-form { display: flex; flex-direction: column; gap: 1rem; }
+.pw-wrapper { position: relative; }
+.pw-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1rem; opacity: 0.6; }
+.pw-toggle:hover { opacity: 1; }
+.auth-divider { text-align: center; position: relative; margin: 0.5rem 0; color: var(--muted); font-size: 0.82rem; }
+.auth-divider::before, .auth-divider::after {
+  content: ''; position: absolute; top: 50%; width: calc(50% - 60px); height: 1px; background: var(--border);
+}
+.auth-divider::before { left: 0; }
+.auth-divider::after { right: 0; }
+.social-auth { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.social-auth-btn {
+  padding: 10px; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); cursor: pointer; font-size: 0.85rem; font-weight: 500; color: var(--text);
+  transition: all var(--transition); font-family: var(--font-body);
+}
+.social-auth-btn:hover { border-color: var(--accent); }
+@media (max-width: 768px) { .auth-layout { grid-template-columns: 1fr; } .auth-panel { display: none; } }
+</style>
+
+<script type="module" src="../src/pages/signin/signin.js"></script>
+</body>
+</html>

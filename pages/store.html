@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store — DevHub</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+<div class="particles" id="particles"></div>
+<div id="toast-container"></div>
+<div id="navbar-container"></div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modalTitle">ADD PRODUCT</h3>
+      <button class="modal-close" id="closeModal">✕</button>
+    </div>
+    <div class="modal-form" id="productForm">
+      <input type="hidden" id="editId" value="" />
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Product Name *</label>
+          <input type="text" id="fName" class="form-control" placeholder="e.g. MacBook Pro M4" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category *</label>
+          <select id="fCategory" class="form-control">
+            <option value="">Select...</option>
+            <option>Laptops</option>
+            <option>Phones</option>
+            <option>Audio</option>
+            <option>Accessories</option>
+            <option>Gaming</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Price (Rupees) *</label>
+          <input type="number" id="fPrice" class="form-control" placeholder="999" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rating (0-5)</label>
+          <input type="number" id="fRating" class="form-control" placeholder="4.5" min="0" max="5" step="0.1" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Stock</label>
+          <input type="number" id="fStock" class="form-control" placeholder="10" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Emoji Icon</label>
+          <input type="text" id="fImage" class="form-control" placeholder="💻" maxlength="4" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description *</label>
+        <textarea id="fDesc" class="form-control" rows="3" placeholder="Product description..." style="resize:vertical;"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tags (comma separated)</label>
+        <input type="text" id="fTags" class="form-control" placeholder="apple, laptop, pro" />
+      </div>
+      <div style="display:flex; gap:1rem; margin-top:0.5rem;">
+        <button class="btn btn-primary w-full" id="saveProductBtn">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save Product
+        </button>
+        <button class="btn btn-outline" id="cancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal" style="max-width: 400px;">
+    <div class="modal-header">
+      <h3 class="modal-title">CONFIRM DELETE</h3>
+      <button class="modal-close" id="closeDeleteModal">✕</button>
+    </div>
+    <p style="color:var(--muted); margin-bottom: 1.5rem;">Are you sure you want to delete <strong id="deleteProductName" style="color:var(--text)"></strong>? This action cannot be undone.</p>
+    <div style="display:flex; gap:1rem;">
+      <button class="btn btn-danger w-full" id="confirmDeleteBtn">Delete</button>
+      <button class="btn btn-outline w-full" id="cancelDeleteBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page-header">
+  <div class="container">
+    <p class="section-eyebrow">Browse & Manage</p>
+    <h1 class="section-title">Tech Store</h1>
+    <p class="section-sub">Discover the latest tech products. Add, edit, and manage your own listings.</p>
+  </div>
+</div>
+
+<main class="section" style="padding-top: 2rem;">
+  <div class="container">
+
+    <!-- Stats Row -->
+    <div class="stats-grid" id="statsGrid" style="margin-bottom: 2rem;"></div>
+
+    <!-- Action Bar -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+      <h2 style="font-family:var(--font-display); font-size:1rem; font-weight:700; color:var(--muted);">
+        PRODUCT CATALOG
+      </h2>
+      <button class="btn btn-primary" id="openAddModal">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Product
+      </button>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="filters-bar">
+      <div class="search-wrapper">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search products, brands, tags..." />
+      </div>
+      <div class="filter-chips" id="categoryChips"></div>
+      <select class="form-control" id="sortSelect" style="width: auto; min-width: 180px;">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="rating-desc">Top Rated</option>
+        <option value="name-asc">Name A → Z</option>
+        <option value="newest">Newest First</option>
+      </select>
+      <select class="form-control" id="stockFilter" style="width: auto; min-width: 160px;">
+        <option value="all">All Stock</option>
+        <option value="in-stock">In Stock</option>
+        <option value="low-stock">Low Stock (&lt;10)</option>
+      </select>
+      <div style="display:flex; align-items:center; gap: 8px;">
+        <input type="range" id="priceRange" min="0" max="2500" value="2500" style="width:120px; accent-color: var(--accent);" />
+        <span style="font-size:0.8rem; color:var(--muted); white-space:nowrap;">Max: $<span id="priceLabel">2500</span></span>
+      </div>
+    </div>
+
+    <!-- Results Info -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem;">
+      <p class="results-info" id="resultsInfo">Showing all products</p>
+      <button class="btn btn-outline btn-sm" id="resetFilters">Reset Filters</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden" style="text-align:center; padding: 5rem 0; color:var(--muted);">
+      <div style="font-size: 4rem; margin-bottom: 1rem;">🔍</div>
+      <h3 style="font-family: var(--font-display); margin-bottom: 0.5rem;">No Products Found</h3>
+      <p>Try adjusting your search or filters.</p>
+      <button class="btn btn-outline" style="margin-top: 1rem;" id="emptyReset">Clear Filters</button>
+    </div>
+
+  </div>
+</main>
+
+<div id="footer-container"></div>
+
+<style>
+.page-header { padding: 3rem 0 1.5rem; text-align: center; }
+</style>
+
+<script type="module" src="../src/pages/store/store.js"></script>
+</body>
+</html>
